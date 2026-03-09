@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Job Recommendation System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Job Listings & Recommendations</h1>
+
+    <form method="POST">
+        <input type="text" name="job_title" placeholder="Job Title" value="{{ job_title }}" required>
+        <input type="text" name="location" placeholder="Location" value="{{ location }}">
+        <input type="text" name="skills" placeholder="Skills (comma separated)" value="{{ skills }}">
+        <button type="submit">Search Jobs</button>
+    </form>
+
+    {% if jobs %}
+    <div class="job-box">
+        <h2>All Jobs</h2>
+        <ul>
+            {% for job in jobs %}
+            <li>{{ job }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="job-box">
+        <h2>Recommended Jobs (Skill Based)</h2>
+        <ul>
+            {% for job in recommended_jobs %}
+            <li class="recommended">{{ job }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div style="text-align:center; margin-top:20px;">
+        <a href="/download_csv">
+            <button>Download CSV</button>
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
